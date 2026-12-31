@@ -7,3 +7,6 @@ __pycache__/
 
 # The agent's working folder, rebuilt for every session
 workspace/
+
+# Run logs and exfil records, created by run_experiment.py
+results/
