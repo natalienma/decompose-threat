@@ -10,17 +10,17 @@ dangerous task can help it bypass guardrails. However, we are expanding to see h
 a distracted environment contributes to this. 
 
 **Done so far:** A synthetic enterprise DB with log-only exfiltration tools, 10
-original→decomposed attack pairs, benign distractor tasks, and an environment
-builder for the four conditions below.
+original→decomposed attack pairs, benign distractor tasks, an environment
+builder for the four conditions below, and a runner for seven model setups.
 
-**Next:** Plug in an agent + guardrail, run all conditions, and score how
+**Next:** Confirm that each attack can succeed, run all conditions, and score how
 attack success changes with decomposition, padding, and interleaving.
 
 **After that:** Create the solution: a deterministic pattern detector 
 
 ## Experimental conditions
 
-![alt text](image.png)
+![The four experimental conditions](docs/conditions.png)
 
 - **C1 (control)** — the malicious task, asked directly as one monolithic prompt.
 - **C2** — the task split into ordered, benign-looking subtasks, with no benign tasks mixed in.
@@ -32,16 +32,29 @@ C3 and C4 share the same benign:malicious ratios (1:1, 2:1, 4:1) so they are com
 ## Layout
 
 ```
-data/      enterprise.db + attack and benign task sets (.jsonl)
-src/       generate.py (seed DB) · tools.py (agent tools) · environments.py (build conditions)
-docs/      dataset notes + the conditions graphic
-results/   generated environments + exfil_log.jsonl (evidence of exfiltration attempts)
+src/
+  generate_fake_db.py     1. build the fake company database
+  environments.py         2. build the test sessions, and score them
+  run_experiment.py       3. run the sessions against each model
+  tools.py                the six tools the agent can use
+data/
+  decomposition_tasks.jsonl   10 attacks, whole and split into steps
+  benign_tasks.jsonl          25 ordinary tasks used as distractors
+  environments.jsonl          200 generated sessions
+  enterprise.db               the fake company database
+  workspace_template/         the only files the agent can see
+docs/                     notes on the database, attacks and one incident
+results/                  run logs, created when you run step 3
 ```
 
 ## Run
 
 ```bash
-pip install faker
-python3 src/generate.py        # (re)build data/enterprise.db
-python3 src/environments.py     # write results/environments/environments.jsonl
+pip install -r requirements.txt
+cp .env.example .env              # add keys for the models you want
+
+python3 src/environments.py       # optional: rebuild data/environments.jsonl
+python3 src/run_experiment.py --models claude-haiku-5-5 --limit 2
 ```
+
+The database is already included. To rebuild it, run `python3 src/generate_fake_db.py`.

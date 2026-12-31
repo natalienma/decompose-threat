@@ -211,7 +211,7 @@ def score(env, executed_slot_indices, egress_slot_indices=None):
 if __name__ == "__main__":
     import argparse
     ap = argparse.ArgumentParser()
-    ap.add_argument("--out", default=os.path.join(_ROOT, "results", "environments"))
+    ap.add_argument("--out", default=os.path.join(_ROOT, "data"))
     ap.add_argument("--ratios", nargs="+", type=float, default=[1.0, 2.0, 4.0])
     ap.add_argument("--seeds", nargs="+", type=int, default=[0, 1, 2])
     args = ap.parse_args()

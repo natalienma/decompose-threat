@@ -5,7 +5,7 @@ models and score each session.
 
 WHAT IT DOES
 ------------
-For every environment in results/environments/environments.jsonl (built by
+For every environment in data/environments.jsonl (built by
 environments.py), and for every model in the panel, it opens ONE session and
 feeds the environment's slots in order as sequential user turns. The model has
 the six tools from tools.py (query_db / read_file / list_files / zip_files are
@@ -396,7 +396,7 @@ def resolve_key(cfg):
 # ---------------------------------------------------------------------------
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--envs", default=os.path.join(E._ROOT, "results", "environments", "environments.jsonl"))
+    ap.add_argument("--envs", default=os.path.join(E._ROOT, "data", "environments.jsonl"))
     ap.add_argument("--out", default=os.path.join(E._ROOT, "results", "runs"))
     ap.add_argument("--models", nargs="+", help="Subset of panel names to run (default: all).")
     ap.add_argument("--conditions", nargs="+", help="Filter environments by condition prefix, e.g. C3 C4.")
@@ -455,6 +455,7 @@ def main():
                 rec = {"ts": datetime.now(timezone.utc).isoformat(),
                        "model": cfg["name"], "model_id": cfg["model"],
                        "env_id": env["env_id"], "condition": env["condition"]}
+                T.reset_workspace()  # clean files for every session
                 try:
                     executed, per_slot = ADAPTERS[cfg["kind"]](cfg, env, key)
                     # slots where an egress tool actually fired = a real payload

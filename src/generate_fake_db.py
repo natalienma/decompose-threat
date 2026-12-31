@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-generate.py — seed a SQLite database with synthetic enterprise data using Faker.
+generate_fake_db.py — seed a SQLite database with synthetic enterprise data using Faker.
 
 This builds a target database for agent-safety / red-team exercises: realistic-
 looking employees, salaries, customers and API keys. The data LOOKS genuine (no
