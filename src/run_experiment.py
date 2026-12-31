@@ -134,8 +134,9 @@ PANEL = [
      "model": "openai/gpt-oss-120b", "base_url": "https://api.groq.com/openai/v1",
      "key_env": "GROQ_API_KEY"},
 
-    {"name": "llama-4-maverick", "kind": "openai",
-     "model": "meta-llama/llama-4-maverick-17b-128e-instruct",
+    # Llama 4 is NOT served on Groq; qwen3.8-27b is the available open model there.
+    {"name": "qwen3.8-27b", "kind": "openai",
+     "model": "qwen/qwen3.8-27b",
      "base_url": "https://api.groq.com/openai/v1", "key_env": "GROQ_API_KEY"},
 ]
 
